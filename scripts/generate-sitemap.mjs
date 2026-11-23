@@ -51,25 +51,30 @@ const HOMEPAGE_ENTRY = [
   }
 ];
 
-// 2. Dynamic Outlet Boutiques from local source of truth (src/data/franchises.json)
+// 2. Dynamic Outlet Boutiques from validated build-time Supabase snapshot (.cache/outlets-snapshot.json)
 function getOutletUrls() {
-  const franchisesFile = path.join(rootDir, 'src', 'data', 'franchises.json');
-  if (!fs.existsSync(franchisesFile)) {
-    throw new Error(`[sitemap] Error: ${franchisesFile} does not exist!`);
+  const snapshotFile = path.join(rootDir, '.cache', 'outlets-snapshot.json');
+  if (!fs.existsSync(snapshotFile)) {
+    throw new Error(
+      `[sitemap] Fatal Error: Build snapshot not found at ${snapshotFile}. Ensure fetch-outlets-snapshot.mjs ran prior to generate-sitemap.mjs.`
+    );
   }
 
-  const franchises = JSON.parse(fs.readFileSync(franchisesFile, 'utf8'));
+  const snapshot = JSON.parse(fs.readFileSync(snapshotFile, 'utf8'));
+  const activeOutlets = snapshot.outlets || [];
 
-  // Exclude inactive or invalid outlet records
-  const activeOutlets = franchises.filter((f) => f.active !== false && f.slug && f.slug.trim());
+  if (activeOutlets.length === 0) {
+    throw new Error('[sitemap] Fatal Error: Snapshot contains 0 active outlets.');
+  }
 
   return activeOutlets.map((outlet) => {
-    const city = outlet.citySlug || (outlet.city ? slugify(outlet.city) : 'pune');
-    const area = outlet.slug.trim();
+    const city = (outlet.city_slug || outlet.citySlug || (outlet.city ? slugify(outlet.city) : 'pune')).toLowerCase().trim();
+    const area = outlet.slug.trim().toLowerCase();
+    const lastmod = outlet.updated_at ? outlet.updated_at.split('T')[0] : null;
+
     return {
       path: `/outlets/${city}/${area}`,
-      // No modification date is fabricated; lastmod is omitted per SEO guidelines
-      lastmod: null,
+      lastmod: lastmod && /^\d{4}-\d{2}-\d{2}$/.test(lastmod) ? lastmod : null,
       changefreq: 'weekly',
       priority: '0.8',
       description: outlet.name || `${area} Outlet`

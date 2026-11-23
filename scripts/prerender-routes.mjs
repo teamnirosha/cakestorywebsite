@@ -121,16 +121,26 @@ function main() {
   }
 
   const baseHtml = fs.readFileSync(templatePath, 'utf8');
-  const franchisesPath = path.join(rootDir, 'src', 'data', 'franchises.json');
-  const franchises = JSON.parse(fs.readFileSync(franchisesPath, 'utf8'));
+  const snapshotPath = path.join(rootDir, '.cache', 'outlets-snapshot.json');
+  if (!fs.existsSync(snapshotPath)) {
+    console.error(`[prerender] Fatal Error: Build snapshot not found at ${snapshotPath}. Ensure fetch-outlets-snapshot.mjs ran prior to prerender-routes.mjs.`);
+    process.exit(1);
+  }
 
-  const activeOutlets = franchises.filter(f => f.active !== false && f.slug && f.slug.trim());
-  console.log(`[prerender] Prerendering ${activeOutlets.length} active outlet routes...`);
+  const snapshot = JSON.parse(fs.readFileSync(snapshotPath, 'utf8'));
+  const activeOutlets = snapshot.outlets || [];
+
+  if (activeOutlets.length === 0) {
+    console.error('[prerender] Fatal Error: Snapshot contains 0 active outlets.');
+    process.exit(1);
+  }
+
+  console.log(`[prerender] Prerendering ${activeOutlets.length} active outlet routes from Supabase snapshot...`);
 
   let count = 0;
   for (const outlet of activeOutlets) {
-    const citySlug = outlet.citySlug || (outlet.city ? slugify(outlet.city) : 'pune');
-    const areaSlug = outlet.slug.trim();
+    const citySlug = (outlet.city_slug || outlet.citySlug || (outlet.city ? slugify(outlet.city) : 'pune')).toLowerCase().trim();
+    const areaSlug = outlet.slug.trim().toLowerCase();
     const route = `outlets/${citySlug}/${areaSlug}`;
     const canonical = `${PRIMARY_DOMAIN}/${route}`;
 
@@ -159,7 +169,7 @@ function main() {
         latitude: outlet.latitude,
         longitude: outlet.longitude,
       },
-      openingHours: outlet.openingHours,
+      openingHours: outlet.opening_hours || outlet.openingHours || '10:00 AM - 11:30 PM',
       servesCuisine: 'Pure Vegetarian Bakery, Cakes, Pastries, Desserts',
       priceRange: '₹₹',
     };
