@@ -142,8 +142,10 @@ export default function AdminLayout({
               }`}
           >
             <img
-              src="/assets/logo/cs-final-logo.png"
+              src="/assets/logo/cs-final-logo.webp"
               alt="CakeStory Desserts"
+              width={36}
+              height={24}
               className="h-8 w-auto object-contain shrink-0"
             />
             {!isCollapsed && (

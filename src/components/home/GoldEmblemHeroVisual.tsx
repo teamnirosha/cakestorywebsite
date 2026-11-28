@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from "react";
 import { gsap } from "gsap";
-import csLogoImg from "../../assets/logo/cs-final-logo.png";
+import csLogoImg from "../../assets/logo/cs-final-logo.webp";
 import { prefersReducedMotion } from "../../utils/motion";
 
 interface GoldEmblemHeroVisualProps {
@@ -263,6 +263,10 @@ export default function GoldEmblemHeroVisual({ className = "", heroRef }: GoldEm
             ref={logoImgRef}
             src={csLogoImg}
             alt="CakeStory Desserts - Every Flavour Has A Story"
+            width={500}
+            height={338}
+            fetchPriority="high"
+            decoding="async"
             className="w-full h-auto object-contain filter drop-shadow-[0_20px_40px_rgba(0,0,0,0.75)] drop-shadow-[0_0_45px_rgba(245,175,45,0.38)] drop-shadow-[0_0_20px_rgba(255,255,255,0.2)] transform hover:scale-[1.02] transition-transform duration-300 pointer-events-auto select-none"
             draggable={false}
           />

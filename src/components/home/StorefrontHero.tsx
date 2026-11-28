@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
-import heroBg from "../../assets/hero/cakestory-hero.jpg";
+import heroBg from "../../assets/hero/cakestory-hero.webp";
 import { useFranchiseModal } from "../common/FranchiseModal";
 import { useLanguage } from "../../context/LanguageContext";
 import { prefersReducedMotion, MOTION } from "../../utils/motion";
@@ -167,6 +167,10 @@ export default function StorefrontHero() {
             ref={imgRef}
             src={heroBg}
             alt="CakeStory Desserts Pune Storefront with Handcrafted Celebration Cakes"
+            width={1376}
+            height={768}
+            fetchPriority="high"
+            decoding="async"
             className="w-full h-full object-cover object-[78%_top] md:object-[82%_top] lg:object-[86%_top] will-change-transform"
           />
         </div>

@@ -2,11 +2,11 @@ import React, { useState, useRef, useEffect, useCallback } from "react";
 import { useLanguage } from "../../context/LanguageContext";
 import { prefersReducedMotion } from "../../utils/motion";
 
-import themeCakesImg from "../../assets/why-cakestory/theme-cakes.jpg";
-import cupcakesBrowniesImg from "../../assets/why-cakestory/cupcakes-brownies.jpg";
-import iceCreamImg from "../../assets/why-cakestory/ice-cream.jpg";
-import dessertsImg from "../../assets/why-cakestory/desserts.jpg";
-import snacksImg from "../../assets/why-cakestory/snacks.jpg";
+import themeCakesImg from "../../assets/why-cakestory/theme-cakes.webp";
+import cupcakesBrowniesImg from "../../assets/why-cakestory/cupcakes-brownies.webp";
+import iceCreamImg from "../../assets/why-cakestory/ice-cream.webp";
+import dessertsImg from "../../assets/why-cakestory/desserts.webp";
+import snacksImg from "../../assets/why-cakestory/snacks.webp";
 
 // Handcrafted SVG vector icons matching the reference mockup and design tokens
 function ThemeCakeIcon({ className = "w-5 h-5" }: { className?: string }) {
@@ -568,7 +568,7 @@ export default function WhyCakeStorySection() {
                     <img
                       src={card.image}
                       alt={card.alt}
-                      loading="eager"
+                      loading="lazy"
                       decoding="async"
                       className="w-full h-full object-cover object-center scale-102 group-hover:scale-106 transition-transform duration-700 ease-out"
                     />
@@ -708,7 +708,7 @@ export default function WhyCakeStorySection() {
                     <img
                       src={card.image}
                       alt={card.alt}
-                      loading="eager"
+                      loading="lazy"
                       decoding="async"
                       className="w-full h-full object-cover object-center scale-102"
                     />
@@ -844,7 +844,7 @@ export default function WhyCakeStorySection() {
                       <img
                         src={card.image}
                         alt={card.alt}
-                        loading="eager"
+                        loading="lazy"
                         decoding="async"
                         className="w-full h-full object-cover object-center scale-102"
                       />

@@ -74,7 +74,7 @@ export default function Preloader({ onComplete }: { onComplete?: () => void }) {
 
     // 2. Task: Essential CakeStory logo asset decoded
     const logoImg = new Image();
-    logoImg.src = "/assets/logo/cs-final-logo.png";
+    logoImg.src = "/assets/logo/cs-logo-nav.webp";
     if (logoImg.decode) {
       logoImg.decode()
         .then(() => incrementMilestone())
@@ -193,7 +193,7 @@ export default function Preloader({ onComplete }: { onComplete?: () => void }) {
           <div className="cs-orbit-ring-inner" aria-hidden="true" />
           <div className="cs-logo-halo" aria-hidden="true" />
           <img
-            src="/assets/logo/cs-final-logo.png"
+            src="/assets/logo/cs-logo-nav.webp"
             alt="CakeStory Desserts"
             className="cs-loader-logo"
             width={150}

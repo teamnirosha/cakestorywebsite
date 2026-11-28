@@ -137,8 +137,10 @@ export default function AdminLogin() {
           <div className="text-center mb-10">
             <Link to="/" className="inline-block transition-transform duration-300 hover:scale-105">
               <img
-                src="/assets/logo/cs-final-logo.png"
+                src="/assets/logo/cs-final-logo.webp"
                 alt="CakeStory Desserts"
+                width={128}
+                height={86}
                 className="h-24 sm:h-28 md:h-32 w-auto object-contain mx-auto drop-shadow-sm"
               />
             </Link>

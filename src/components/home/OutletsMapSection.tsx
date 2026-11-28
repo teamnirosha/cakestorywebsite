@@ -7,7 +7,7 @@ import { franchiseService, Franchise } from "../../services/data";
 import { useLanguage, toMarathiDigits } from "../../context/LanguageContext";
 import { prefersReducedMotion, MOTION } from "../../utils/motion";
 import { getOutletUrl } from "../../utils/outletRouting";
-import bakeryBg from "../../assets/hero/cakestory-hero.jpg";
+import bakeryBg from "../../assets/hero/cakestory-hero.webp";
 
 // Clean SVG Vector Icons
 function SearchIcon({ className = "w-4 h-4" }: { className?: string }) {
@@ -66,7 +66,7 @@ function PhoneIcon({ className = "w-3 h-3" }: { className?: string }) {
 const customIcon = (active: boolean) =>
   L.divIcon({
     className: "cs-marker-wrap",
-    html: `<div class="cs-marker ${active ? "active" : ""}"><div class="cs-marker-badge"><img src="/assets/logo/cs-final-logo.png" alt="CakeStory" class="cs-marker-logo" /></div></div>`,
+    html: `<div class="cs-marker ${active ? "active" : ""}"><div class="cs-marker-badge"><img src="/assets/logo/cs-logo-marker.webp" alt="CakeStory" class="cs-marker-logo" width="24" height="16" loading="lazy" /></div></div>`,
     iconSize: [42, 42],
     iconAnchor: [21, 42],
     popupAnchor: [0, -42],
@@ -193,6 +193,9 @@ export default function OutletsMapSection() {
           alt=""
           role="presentation"
           loading="lazy"
+          decoding="async"
+          width={1376}
+          height={768}
           className="w-full h-full object-cover object-[center_35%] filter blur-[1.5px] opacity-25 mix-blend-multiply scale-105"
         />
 
