@@ -17,9 +17,9 @@ export default function Story() {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useSEO({
-    title: "Our Story & Heritage | CakeStory Desserts Pune",
+    title: "Our Story & Heritage | CakeStory Desserts — Pune, PCMC, Satara & Mumbai",
     description:
-      "Discover the journey of CakeStory Desserts — from artisanal passion to an automated central kitchen bakery network in Pune.",
+      "Discover the journey of CakeStory Desserts — from artisanal passion to an automated central kitchen bakery network expanding across Pune, PCMC, Satara, and Mumbai.",
     canonical: `${PRIMARY_DOMAIN}/`,
     robots: "index, follow",
     ogType: "article",

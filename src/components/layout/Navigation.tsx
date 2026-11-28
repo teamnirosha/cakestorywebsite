@@ -345,9 +345,6 @@ export default function Navigation() {
                     >
                       DESSERTS
                     </span>
-                    <span className="text-[7px] sm:text-[7.5px] font-sans tracking-widest font-normal uppercase opacity-75 text-amber-200/80 hidden xl:inline">
-                      • PUNE
-                    </span>
                   </div>
                 </div>
               </Link>

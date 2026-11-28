@@ -1,9 +1,9 @@
 import { useEffect, type DependencyList } from "react";
 
 export const PRIMARY_DOMAIN = "https://www.cakestorydesserts.in";
-export const DEFAULT_TITLE = "CakeStory Desserts | Franchise Opportunity in Pune";
+export const DEFAULT_TITLE = "CakeStory Desserts | Franchise Opportunity Across Pune, PCMC, Satara & Mumbai";
 export const DEFAULT_DESCRIPTION =
-  "CakeStory Desserts is a growing Pune bakery brand offering scalable franchise opportunities. Centralized production, standard hygiene, and turnkey operational support.";
+  "CakeStory Desserts is a rapidly growing bakery brand offering scalable franchise opportunities across Pune, PCMC, Satara, and Mumbai. Centralized production, standard hygiene, and turnkey operational support.";
 export const DEFAULT_OG_IMAGE = `${PRIMARY_DOMAIN}/assets/logo/cs-final-logo.png`;
 
 export interface SEOOptions {

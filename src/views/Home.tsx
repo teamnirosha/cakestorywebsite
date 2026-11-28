@@ -13,9 +13,9 @@ import { useSEO, PRIMARY_DOMAIN } from "../utils/seo";
 export default function Home() {
   useSEO(
     {
-      title: "CakeStory Desserts | Franchise Opportunity in Pune",
+      title: "CakeStory Desserts | Franchise Opportunity Across Pune, PCMC, Satara & Mumbai",
       description:
-        "CakeStory Desserts is a growing Pune bakery brand offering scalable franchise opportunities. Centralized production, standard hygiene, and turnkey operational support.",
+        "CakeStory Desserts is a rapidly growing bakery brand offering scalable franchise opportunities across Pune, PCMC, Satara, and Mumbai. Centralized production, standard hygiene, and turnkey operational support.",
       canonical: `${PRIMARY_DOMAIN}/`,
       robots: "index, follow",
       ogType: "website",

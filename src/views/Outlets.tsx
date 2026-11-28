@@ -134,12 +134,12 @@ export default function Outlets() {
                 {language === "mr" ? "📍 पुणे आऊटलेट्स डिरेक्टरी" : "📍 PUNE OUTLET DIRECTORY"}
               </div>
               <h1 className="font-display text-4xl md:text-5xl text-[#2a1d2e] font-bold">
-                {language === "mr" ? "पुणे आणि उपनगरांमध्ये विस्तार" : "Growing Across Pune"}
+                {language === "mr" ? "पुणे, पिंपरी-चिंचवड, सातारा आणि मुंबईत विस्तार" : "Growing Across Pune, PCMC, Satara & Mumbai"}
               </h1>
               <p className="text-sm text-[#5a4a5e] mt-1">
                 {language === "mr"
                   ? `"प्रत्येक आऊटलेट म्हणजे केकस्टोरी प्रवासातील नवा गोड अध्याय." पुणे व परिसरामध्ये ६१+ फ्रँचायझी आऊटलेट्स.`
-                  : `"Every outlet is another chapter in the CakeStory Desserts journey." 61+ franchise locations across Pune & regional corridors.`}
+                  : `"Every outlet is another chapter in the CakeStory Desserts journey." 61+ franchise locations across Pune, PCMC, Satara & Mumbai.`}
               </p>
             </div>
             <div>
