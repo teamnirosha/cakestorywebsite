@@ -12,10 +12,10 @@ import { authService, isSupabaseConfigured, syncAllFromSupabase } from "./servic
 import Home from "./views/Home";
 import Story from "./views/Story";
 import Franchise from "./views/Franchise";
+import OutletDetail from "./views/OutletDetail";
 
 // Lazy Public Views (Loaded on demand)
 const FAQ = lazy(() => import("./views/FAQ"));
-const OutletDetail = lazy(() => import("./views/OutletDetail"));
 const Contact = lazy(() => import("./views/Contact"));
 
 // Secondary & Feature Views
