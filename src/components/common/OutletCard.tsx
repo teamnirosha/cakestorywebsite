@@ -27,6 +27,9 @@ export default function OutletCard({
   const hasImage = Boolean(outlet.image) && !imageError;
   const locality = getOutletLocality(outlet, language);
   const zone = getOutletZone(outlet.zone, language);
+  const rawDigits = outlet.phone ? outlet.phone.replace(/\D/g, "") : "";
+  const mobile10Digits = rawDigits.length === 12 && rawDigits.startsWith("91") ? rawDigits.slice(2) : rawDigits;
+  const telUri = rawDigits ? `+91${mobile10Digits}` : "";
 
   return (
     <div
@@ -139,7 +142,7 @@ export default function OutletCard({
         {/* 3. CARD FOOTER & ACTIONS */}
         <div className="mt-auto pt-3 border-t border-slate-100/90 flex items-center justify-between gap-2">
           <a
-            href={`tel:${outlet.phone}`}
+            href={`tel:${telUri}`}
             className="text-xs font-semibold text-slate-700 hover:text-[#ff5c97] transition-colors flex items-center gap-1 truncate"
             title={`Call ${outlet.name}`}
           >

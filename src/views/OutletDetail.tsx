@@ -330,8 +330,10 @@ export default function OutletDetail() {
   const mapsPlaceUrl = outlet.googleMapsUrl || `https://www.google.com/maps?q=${outlet.latitude},${outlet.longitude}+(${encodeURIComponent(`CakeStory Desserts — ${enLocality}`)})&z=17`;
   const directionsUrl = mapsPlaceUrl;
 
-  const cleanPhoneDigits = outlet.phone ? outlet.phone.replace(/\D/g, "") : "";
-  const whatsappDigits = cleanPhoneDigits.startsWith("91") ? cleanPhoneDigits : `91${cleanPhoneDigits}`;
+  const rawDigits = outlet.phone ? outlet.phone.replace(/\D/g, "") : "";
+  const mobile10Digits = rawDigits.length === 12 && rawDigits.startsWith("91") ? rawDigits.slice(2) : rawDigits;
+  const telUri = rawDigits ? `+91${mobile10Digits}` : "";
+  const whatsappDigits = `91${mobile10Digits}`;
   const whatsappOrderUrl = `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(
     `Hello CakeStory Desserts (${outlet.outletName || outlet.name}), I would like to order fresh celebration cakes.`
   )}`;
@@ -436,7 +438,7 @@ export default function OutletDetail() {
 
                   {/* Button 1: Call Store (Glowing Royal Blue / Rose) */}
                   <a
-                    href={`tel:${cleanPhoneDigits}`}
+                    href={`tel:${telUri}`}
                     className="group relative w-full sm:w-auto justify-center px-6 py-3.5 rounded-full bg-gradient-to-r from-[#e63971] via-[#d42d65] to-[#b31b51] hover:from-[#ff4a86] hover:to-[#c7225c] text-white font-bold text-sm sm:text-base flex items-center gap-2.5 shadow-xl shadow-rose-950/50 hover:scale-105 active:scale-95 transition-all cursor-pointer"
                   >
                     <span className="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center group-hover:rotate-12 transition-transform">
@@ -530,7 +532,7 @@ export default function OutletDetail() {
 
                 <div className="flex items-center gap-2 self-start sm:self-auto shrink-0">
                   <a
-                    href={`tel:${cleanPhoneDigits}`}
+                    href={`tel:${telUri}`}
                     className="px-5 py-2.5 rounded-full bg-rose-50 hover:bg-rose-100 dark:bg-white/10 dark:hover:bg-white/15 text-[#e63971] dark:text-rose-300 font-bold text-xs sm:text-sm flex items-center gap-2 transition-all shadow-2xs"
                   >
                     <PhoneIcon className="w-4 h-4" />
