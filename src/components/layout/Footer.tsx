@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { gsap } from "gsap";
 import { useFranchiseModal } from "../common/FranchiseModal";
 import { useLanguage } from "../../context/LanguageContext";
@@ -167,24 +167,23 @@ export default function Footer() {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         footerRef.current,
-        { opacity: 0.85, y: 15 },
+        { opacity: 0.92 },
         {
           opacity: 1,
-          y: 0,
           duration: MOTION.duration.section,
           ease: MOTION.ease.default,
           scrollTrigger: {
             trigger: footerRef.current,
-            start: "top 95%",
+            start: "top 98%",
             end: "bottom top",
-            toggleActions: "play reverse play reverse",
+            toggleActions: "play none none none",
           },
         }
       );
     }, footerRef);
 
     return () => ctx.revert();
-  }, []);
+  }, [location.pathname]);
 
   const handleScrollTo = (id: string) => {
     if (location.pathname === "/") {
@@ -322,6 +321,21 @@ export default function Footer() {
                 <span>{t("nav.contact")}</span>
                 <ArrowRightIcon className="w-3.5 h-3.5" />
               </button>
+
+              <div className="pt-2.5 mt-1 border-t border-stone-800/80 flex flex-col space-y-2">
+                <Link
+                  to="/privacy-policy"
+                  className="text-left text-stone-300/90 hover:text-[#e6ca9c] transition-colors py-0.5 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#c9a46a]"
+                >
+                  {t("nav.privacy")}
+                </Link>
+                <Link
+                  to="/terms-and-conditions"
+                  className="text-left text-stone-300/90 hover:text-[#e6ca9c] transition-colors py-0.5 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#c9a46a]"
+                >
+                  {t("nav.terms")}
+                </Link>
+              </div>
             </nav>
           </div>
 

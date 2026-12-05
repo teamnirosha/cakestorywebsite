@@ -4,7 +4,13 @@ import { useFranchiseModal } from "../common/FranchiseModal";
 import { useLanguage } from "../../context/LanguageContext";
 import { prefersReducedMotion } from "../../utils/motion";
 
-export const NAV_ITEMS = [
+export interface NavItemConfig {
+  id: string;
+  labelKey: string;
+  path?: string;
+}
+
+export const NAV_ITEMS: NavItemConfig[] = [
   { id: "home", labelKey: "nav.home" },
   { id: "story", labelKey: "nav.story" },
   { id: "why-cakestory", labelKey: "nav.whyUs" },
@@ -13,7 +19,9 @@ export const NAV_ITEMS = [
   { id: "outlets", labelKey: "nav.outlets" },
   { id: "faq", labelKey: "nav.faq" },
   { id: "contact", labelKey: "nav.contact" },
-] as const;
+  { id: "privacy-policy", labelKey: "nav.privacy", path: "/privacy-policy" },
+  { id: "terms-and-conditions", labelKey: "nav.terms", path: "/terms-and-conditions" },
+];
 
 export default function Navigation() {
   const [scrolled, setScrolled] = useState(false);
@@ -32,11 +40,19 @@ export default function Navigation() {
   const { openModal } = useFranchiseModal();
   const { language, toggleLanguage, t } = useLanguage();
 
-  // Smooth scroll to section with navbar clearance offset
-  const handleNavClick = (sectionId: string) => {
-    setActiveSection(sectionId);
-    isScrollingToRef.current = true;
+  // Smooth scroll to section or navigate cleanly to standalone legal pages
+  const handleNavClick = (item: NavItemConfig) => {
+    setActiveSection(item.id);
     setMobileMenuOpen(false);
+
+    if (item.path) {
+      isScrollingToRef.current = false;
+      navigate(item.path);
+      return;
+    }
+
+    const sectionId = item.id;
+    isScrollingToRef.current = true;
 
     if (location.pathname === "/") {
       // Clean up any existing hash from address bar immediately
@@ -76,6 +92,10 @@ export default function Navigation() {
     if (location.pathname !== "/") {
       if (location.pathname.startsWith("/outlets")) {
         setActiveSection("outlets");
+      } else if (location.pathname === "/privacy-policy") {
+        setActiveSection("privacy-policy");
+      } else if (location.pathname === "/terms-and-conditions") {
+        setActiveSection("terms-and-conditions");
       } else {
         setActiveSection("");
       }
@@ -287,29 +307,29 @@ export default function Navigation() {
         }`}
       >
         <div
-          className={`w-full mx-auto px-2 xs:px-3 sm:px-5 lg:px-6 transition-all duration-500 ease-out ${
+          className={`w-full mx-auto px-2 xs:px-3 sm:px-4 lg:px-2.5 xl:px-4 min-[1400px]:px-6 transition-all duration-500 ease-out ${
             scrolled
-              ? "max-w-[98%] xl:max-w-[1480px] 2xl:max-w-[1640px]"
-              : "max-w-[99%] xl:max-w-[1560px] 2xl:max-w-[1720px]"
+              ? "max-w-[99%] xl:max-w-[1480px] 2xl:max-w-[1640px]"
+              : "max-w-[99.5%] xl:max-w-[1560px] 2xl:max-w-[1720px]"
           }`}
         >
           <nav
             aria-label="Main Navigation"
-            className={`pointer-events-auto rounded-full flex items-center justify-between gap-1.5 sm:gap-2.5 lg:gap-3 transition-all duration-500 ease-out ${
+            className={`pointer-events-auto rounded-full flex items-center justify-between gap-1 sm:gap-2 lg:gap-1.5 xl:gap-2 min-[1400px]:gap-3 transition-all duration-500 ease-out ${
               scrolled
-                ? "px-2.5 xs:px-3 sm:px-4 lg:px-5 py-1.5 bg-[#120516]/92 backdrop-blur-2xl border border-white/25 shadow-[0_16px_45px_-5px_rgba(0,0,0,0.65)] ring-1 ring-white/10"
-                : "px-2.5 xs:px-3.5 sm:px-5 lg:px-6 py-1.5 sm:py-2 bg-black/55 backdrop-blur-xl border border-white/20 shadow-[0_10px_35px_-5px_rgba(0,0,0,0.35)]"
+                ? "px-2.5 xs:px-3 sm:px-4 lg:px-3 xl:px-4 min-[1400px]:px-5 py-1.5 bg-[#120516]/92 backdrop-blur-2xl border border-white/25 shadow-[0_16px_45px_-5px_rgba(0,0,0,0.65)] ring-1 ring-white/10"
+                : "px-2.5 xs:px-3.5 sm:px-5 lg:px-3.5 xl:px-4.5 min-[1400px]:px-6 py-1.5 sm:py-2 bg-black/55 backdrop-blur-xl border border-white/20 shadow-[0_10px_35px_-5px_rgba(0,0,0,0.35)]"
             }`}
           >
             {/* Brand Logo & Refined Typographic Wordmark */}
-            <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
+            <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
               <Link
                 to="/"
                 onClick={(e) => {
                   e.preventDefault();
-                  handleNavClick("home");
+                  handleNavClick(NAV_ITEMS[0]);
                 }}
-                className="flex items-center gap-1.5 sm:gap-3 group py-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded-2xl"
+                className="flex items-center gap-1.5 sm:gap-2.5 group py-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded-2xl"
                 aria-label="CakeStory Desserts Homepage"
               >
                 <div className="relative transition-transform duration-300 group-hover:scale-105 flex items-center py-0.5 shrink-0">
@@ -319,7 +339,7 @@ export default function Navigation() {
                     width={60}
                     height={40}
                     className={`w-auto object-contain drop-shadow-md transition-all duration-500 ease-out ${
-                      scrolled ? "h-6.5 xs:h-7 sm:h-8 lg:h-8.5" : "h-7.5 xs:h-8 sm:h-9.5 lg:h-10"
+                      scrolled ? "h-6.5 xs:h-7 sm:h-7.5 xl:h-8.5" : "h-7.5 xs:h-8 sm:h-8.5 xl:h-9.5 min-[1400px]:h-10"
                     }`}
                   />
                 </div>
@@ -327,10 +347,10 @@ export default function Navigation() {
                 {/* Refined Brand Wordmark Beside Logo */}
                 <div className="flex flex-col justify-center select-none text-left">
                   <span
-                    className={`font-display font-medium uppercase tracking-[0.15em] sm:tracking-[0.18em] leading-none text-[#fffaf4] transition-all duration-500 ease-out ${
+                    className={`font-display font-medium uppercase tracking-[0.12em] sm:tracking-[0.14em] min-[1400px]:tracking-[0.18em] leading-none text-[#fffaf4] transition-all duration-500 ease-out ${
                       scrolled
-                        ? "text-[10.5px] xs:text-[11.5px] sm:text-[12px] lg:text-[12.5px]"
-                        : "text-[11.5px] xs:text-[12px] sm:text-[13.5px] lg:text-[14.5px]"
+                        ? "text-[10.5px] xs:text-[11px] sm:text-[11.5px] min-[1400px]:text-[12.5px]"
+                        : "text-[11px] xs:text-[11.5px] sm:text-[12px] xl:text-[13px] min-[1400px]:text-[14.5px]"
                     }`}
                   >
                     CAKESTORY
@@ -341,8 +361,8 @@ export default function Navigation() {
                     }`}
                   >
                     <span
-                      className={`font-sans font-medium uppercase tracking-[0.22em] sm:tracking-[0.26em] leading-none text-[#e88d9f] transition-all duration-500 ease-out ${
-                        scrolled ? "text-[6.5px] sm:text-[8px]" : "text-[7px] sm:text-[9px]"
+                      className={`font-sans font-medium uppercase tracking-[0.18em] sm:tracking-[0.22em] min-[1400px]:tracking-[0.26em] leading-none text-[#e88d9f] transition-all duration-500 ease-out ${
+                        scrolled ? "text-[6.5px] sm:text-[7.5px]" : "text-[7px] sm:text-[8px] min-[1400px]:text-[9px]"
                       }`}
                     >
                       DESSERTS
@@ -371,15 +391,18 @@ export default function Navigation() {
 
               {NAV_ITEMS.map((item) => {
                 const isActive = activeSection === item.id;
+                const fullLabel = t(item.labelKey);
                 return (
                   <button
                     key={item.id}
                     id={`nav-link-${item.id}`}
-                    onClick={() => handleNavClick(item.id)}
+                    onClick={() => handleNavClick(item)}
+                    title={fullLabel}
+                    aria-label={fullLabel}
                     className={`relative z-10 rounded-full font-medium transition-all duration-300 cursor-pointer whitespace-nowrap text-center flex items-center justify-center ${
                       scrolled
-                        ? "px-1.5 lg:px-2 xl:px-3 2xl:px-3.5 py-1 text-[10.5px] lg:text-[11px] xl:text-[12.5px] 2xl:text-[13px]"
-                        : "px-2 lg:px-2.5 xl:px-3.5 2xl:px-4 py-1.5 text-[11px] lg:text-[11.5px] xl:text-[13px] 2xl:text-[14px]"
+                        ? "px-1 lg:px-1.5 min-[1180px]:px-2 xl:px-2.5 min-[1400px]:px-3 py-1 text-[9.5px] min-[1140px]:text-[10.5px] xl:text-[11.5px] min-[1400px]:text-[13px]"
+                        : "px-1.5 lg:px-1.5 min-[1180px]:px-2 xl:px-2.5 min-[1400px]:px-3.5 py-1.5 text-[10px] min-[1140px]:text-[11px] xl:text-[12px] min-[1400px]:text-[13.5px]"
                     } ${
                       isActive
                         ? "text-amber-300 font-semibold"
@@ -387,14 +410,14 @@ export default function Navigation() {
                     }`}
                     aria-current={isActive ? "page" : undefined}
                   >
-                    <span>{t(item.labelKey)}</span>
+                    <span>{fullLabel}</span>
                   </button>
                 );
               })}
             </div>
 
             {/* Action Group */}
-            <div className="flex items-center gap-1.5 xs:gap-2 sm:gap-2.5 xl:gap-3 shrink-0">
+            <div className="flex items-center gap-1.5 xs:gap-2 xl:gap-2.5 shrink-0">
               {/* Marathi / English Language Toggle Button */}
               <button
                 id="lang-toggle-btn"
@@ -403,14 +426,14 @@ export default function Navigation() {
                 aria-label="Toggle Language (मराठी / English)"
                 className={`rounded-full font-semibold transition-all duration-500 ease-out flex items-center gap-1 sm:gap-1.5 cursor-pointer shadow-xs hover:scale-105 active:scale-95 bg-white/10 hover:bg-white/20 border border-white/25 text-white shrink-0 ${
                   scrolled
-                    ? "px-2 xs:px-2.5 sm:px-3 py-1 text-[10.5px] sm:text-xs"
-                    : "px-2 xs:px-2.5 sm:px-3.5 py-1 sm:py-1.5 text-[11px] sm:text-xs xl:text-[13px]"
+                    ? "px-2 xs:px-2.5 py-1 text-[10px] sm:text-xs"
+                    : "px-2 xs:px-2.5 xl:px-3 py-1 sm:py-1.5 text-[10.5px] sm:text-xs min-[1400px]:text-[13px]"
                 }`}
               >
                 <span className="text-[10px] sm:text-xs font-mono opacity-70">文A</span>
                 <span className="font-bold text-amber-300">
                   {language === "en" ? "मराठी" : "En"}
-                  <span className="hidden sm:inline">{language === "mr" ? "glish" : ""}</span>
+                  <span className="hidden min-[1380px]:inline">{language === "mr" ? "glish" : ""}</span>
                 </span>
               </button>
 
@@ -420,13 +443,13 @@ export default function Navigation() {
                 onClick={openModal}
                 className={`btn-primary whitespace-nowrap shadow-md shadow-rose-950/20 rounded-full cursor-pointer hover:scale-105 active:scale-95 transition-all duration-500 ease-out shrink-0 ${
                   scrolled
-                    ? "!py-1 sm:!py-1.5 !px-2.5 sm:!px-3 xl:!px-4 !text-[11px] sm:!text-xs xl:!text-[12.5px] !font-bold"
-                    : "!py-1 sm:!py-1.5 xl:!py-2 !px-2.5 xs:!px-3 sm:!px-3.5 xl:!px-5 !text-[11px] sm:!text-xs xl:!text-[13px] !font-bold"
+                    ? "!py-1 sm:!py-1.5 !px-2.5 sm:!px-3 min-[1400px]:!px-4 !text-[10.5px] sm:!text-xs min-[1400px]:!text-[12.5px] !font-bold"
+                    : "!py-1 sm:!py-1.5 xl:!py-2 !px-2.5 xs:!px-3 xl:!px-3.5 min-[1400px]:!px-5 !text-[10.5px] sm:!text-xs min-[1400px]:!text-[13px] !font-bold"
                 }`}
                 aria-label="Open Franchise Enquiry Form"
               >
-                <span className="inline xl:hidden">{language === "mr" ? "चौकशी" : "Enquire"}</span>
-                <span className="hidden xl:inline">{t("nav.enquiry")}</span>
+                <span className="inline min-[1380px]:hidden">{language === "mr" ? "चौकशी" : "Enquire"}</span>
+                <span className="hidden min-[1380px]:inline">{t("nav.enquiry")}</span>
                 <span aria-hidden="true" className="ml-0.5 sm:ml-1 font-bold">
                   →
                 </span>
@@ -509,7 +532,7 @@ export default function Navigation() {
                     <button
                       key={item.id}
                       id={`nav-mobile-link-${item.id}`}
-                      onClick={() => handleNavClick(item.id)}
+                      onClick={() => handleNavClick(item)}
                       className={`w-full text-left px-4 py-2.5 rounded-xl font-display text-sm transition-all flex items-center justify-between cursor-pointer ${
                         isActive
                           ? "bg-rose-50 text-[#961b3c] font-bold border border-rose-100"

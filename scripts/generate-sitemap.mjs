@@ -8,7 +8,8 @@
  * Architecture alignment:
  * - The main website is a single-page website represented by the canonical homepage (https://www.cakestorydesserts.in/).
  * - Homepage sections (Story, Franchise, FAQ, Contact, Outlets listing) are part of the homepage and excluded from separate sitemap entries.
- * - Dynamic outlet boutiques (all 47 active records in src/data/franchises.json) are included as independent public routes.
+ * - Dynamic outlet boutiques (all 48 active records from Supabase snapshot) are included as independent public routes.
+ * - Standalone legal & policy pages (/privacy-policy, /terms-and-conditions) are included as canonical public routes.
  * - Legacy blog routes (/blog, /blog/:id) are excluded from the sitemap and marked obsolete/noindex.
  */
 
@@ -48,6 +49,24 @@ const HOMEPAGE_ENTRY = [
     changefreq: 'daily',
     priority: '1.0',
     description: 'Main Canonical Homepage & Single-Page Application'
+  }
+];
+
+// 2. Standalone Legal & Policy Pages
+const LEGAL_PAGE_ENTRIES = [
+  {
+    path: '/privacy-policy',
+    lastmod: '2026-12-05',
+    changefreq: 'monthly',
+    priority: '0.5',
+    description: 'Privacy Policy'
+  },
+  {
+    path: '/terms-and-conditions',
+    lastmod: '2026-12-05',
+    changefreq: 'monthly',
+    priority: '0.5',
+    description: 'Terms & Conditions'
   }
 ];
 
@@ -112,9 +131,10 @@ function main() {
 
   const homepage = HOMEPAGE_ENTRY;
   const outletUrls = getOutletUrls();
+  const legalPages = LEGAL_PAGE_ENTRIES;
 
-  // Combine and deduplicate (Core public routes: 1 Homepage + 47 Active Outlets)
-  const allEntries = [...homepage, ...outletUrls];
+  // Combine and deduplicate (Core public routes: 1 Homepage + 48 Active Outlets + 2 Legal Pages)
+  const allEntries = [...homepage, ...outletUrls, ...legalPages];
 
   const seenPaths = new Set();
   const uniqueEntries = [];
@@ -153,6 +173,7 @@ function main() {
   console.log(`  - Canonical Production Domain: ${PRIMARY_DOMAIN}`);
   console.log(`  - Canonical Homepage:          ${homepage.length}`);
   console.log(`  - Dynamic Outlet Boutiques:    ${outletUrls.length}`);
+  console.log(`  - Legal & Policy Pages:        ${legalPages.length}`);
   console.log(`  - Legacy Blog URLs:            0 (Excluded per SEO policy)`);
   console.log(`  - Total Sitemap URLs:          ${uniqueEntries.length}`);
   console.log('--------------------------------------------------');

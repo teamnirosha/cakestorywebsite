@@ -13,6 +13,8 @@ import Home from "./views/Home";
 import Story from "./views/Story";
 import Franchise from "./views/Franchise";
 import OutletDetail from "./views/OutletDetail";
+import PrivacyPolicy from "./views/PrivacyPolicy";
+import TermsAndConditions from "./views/TermsAndConditions";
 
 // Lazy Public Views (Loaded on demand)
 const FAQ = lazy(() => import("./views/FAQ"));
@@ -100,6 +102,10 @@ export default function App() {
             <Route path="/outlets/:citySlug/:areaSlug" element={<PublicLayout><OutletDetail /></PublicLayout>} />
             <Route path="/outlets/:legacyParam" element={<PublicLayout><OutletDetail /></PublicLayout>} />
             <Route path="/contact" element={<PublicLayout><Contact /></PublicLayout>} />
+            <Route path="/privacy-policy" element={<PublicLayout><PrivacyPolicy /></PublicLayout>} />
+            <Route path="/terms-and-conditions" element={<PublicLayout><TermsAndConditions /></PublicLayout>} />
+            <Route path="/privacy" element={<Navigate to="/privacy-policy" replace />} />
+            <Route path="/terms" element={<Navigate to="/terms-and-conditions" replace />} />
 
             {/* Obsolete Legacy Blog Routes — Redirected cleanly to canonical Homepage */}
             <Route path="/blog" element={<Navigate to="/" replace />} />

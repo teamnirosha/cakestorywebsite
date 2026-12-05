@@ -49,7 +49,7 @@ function getLocality(outlet) {
   return '';
 }
 
-function generatePageHtml(baseHtml, { title, description, canonical, ogImage, ogType = 'article', jsonLd }) {
+function generatePageHtml(baseHtml, { title, description, canonical, ogImage, ogType = 'article', jsonLd, jsonLdId = 'cakestory-schema-jsonld' }) {
   let html = baseHtml;
 
   // 1. Replace <title>
@@ -90,7 +90,7 @@ function generatePageHtml(baseHtml, { title, description, canonical, ogImage, og
 
   // 5. Inject JSON-LD Schema
   if (jsonLd) {
-    const jsonLdScript = `  <script type="application/ld+json" id="cakestory-schema-jsonld">\n${JSON.stringify(jsonLd, null, 2)}\n  </script>\n`;
+    const jsonLdScript = `  <script type="application/ld+json" id="${escapeAttr(jsonLdId)}">\n${JSON.stringify(jsonLd, null, 2)}\n  </script>\n`;
     html = html.replace('</head>', `${jsonLdScript}</head>`);
   }
 
@@ -187,7 +187,101 @@ function main() {
     count++;
   }
 
-  console.log(`[prerender] Successfully generated static HTML files for ${count} active outlets!`);
+  // Prerender standalone legal pages for accurate social/crawler metadata & structured schema
+  const staticPages = [
+    {
+      route: 'privacy-policy',
+      name: 'Privacy Policy',
+      title: 'Privacy Policy | CakeStory Desserts',
+      description:
+        'Read the official Privacy Policy of CakeStory Desserts. Understand how we collect, use, and protect your personal information when you visit our website.',
+      jsonLdId: 'cakestory-privacy-schema',
+    },
+    {
+      route: 'terms-and-conditions',
+      name: 'Terms & Conditions',
+      title: 'Terms & Conditions | CakeStory Desserts',
+      description:
+        'Read the official Terms & Conditions governing website access, content, intellectual property, and enquiries on CakeStory Desserts.',
+      jsonLdId: 'cakestory-terms-schema',
+    },
+  ];
+
+  for (const page of staticPages) {
+    const canonical = `${PRIMARY_DOMAIN}/${page.route}`;
+    const pageHtml = generatePageHtml(baseHtml, {
+      title: page.title,
+      description: page.description,
+      canonical,
+      ogImage: `${PRIMARY_DOMAIN}/assets/logo/cs-final-logo.png`,
+      ogType: 'website',
+      jsonLdId: page.jsonLdId,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'WebPage',
+            '@id': `${canonical}#webpage`,
+            url: canonical,
+            name: page.title,
+            description: page.description,
+            inLanguage: 'en-IN',
+            datePublished: '2026-12-01',
+            dateModified: '2026-12-05',
+            isPartOf: {
+              '@type': 'WebSite',
+              '@id': `${PRIMARY_DOMAIN}/#website`,
+              name: 'CakeStory Desserts',
+              url: `${PRIMARY_DOMAIN}/`,
+            },
+            publisher: {
+              '@type': 'Bakery',
+              '@id': `${PRIMARY_DOMAIN}/#organization`,
+              name: 'CakeStory Desserts',
+              url: `${PRIMARY_DOMAIN}/`,
+              logo: {
+                '@type': 'ImageObject',
+                url: `${PRIMARY_DOMAIN}/assets/logo/cs-final-logo.png`,
+              },
+              telephone: '+919881914444',
+              email: 'contact@cakestorydesserts.in',
+              address: {
+                '@type': 'PostalAddress',
+                addressLocality: 'Saswad, Pune',
+                addressRegion: 'Maharashtra',
+                postalCode: '412301',
+                addressCountry: 'IN',
+              },
+            },
+            breadcrumb: {
+              '@id': `${canonical}#breadcrumb`,
+            },
+          },
+          {
+            '@type': 'BreadcrumbList',
+            '@id': `${canonical}#breadcrumb`,
+            itemListElement: [
+              {
+                '@type': 'ListItem',
+                position: 1,
+                name: 'Home',
+                item: `${PRIMARY_DOMAIN}/`,
+              },
+              {
+                '@type': 'ListItem',
+                position: 2,
+                name: page.name,
+                item: canonical,
+              },
+            ],
+          },
+        ],
+      },
+    });
+    writeHtmlFiles(page.route, pageHtml);
+  }
+
+  console.log(`[prerender] Successfully generated static HTML files for ${count} active outlets and ${staticPages.length} legal pages!`);
 }
 
 main();
