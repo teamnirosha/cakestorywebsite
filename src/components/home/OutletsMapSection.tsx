@@ -355,7 +355,7 @@ export default function OutletsMapSection() {
               </div>
               <span className="text-xs bg-white/20 px-2.5 py-0.5 rounded-full font-medium">
                 {activeZone === "all" && !query.trim()
-                  ? (language === "mr" ? "६१+" : "61+")
+                  ? (language === "mr" ? "७५+" : "75+")
                   : (language === "mr" ? toMarathiDigits(filtered.length) : filtered.length)}{" "}
                 {t("outlets.locations")}
               </span>

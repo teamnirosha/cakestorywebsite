@@ -1420,7 +1420,7 @@ function getSiteContentRaw(): SiteContent {
   }
   // Sync dynamic outlet count according to backend
   if (content.homeHero?.statistics?.[0]) {
-    content.homeHero.statistics[0].value = "61+";
+    content.homeHero.statistics[0].value = "75+";
   }
   return content;
 }

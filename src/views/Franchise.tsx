@@ -84,7 +84,7 @@ export default function Franchise() {
           <div className="lg:col-span-7 space-y-6 reveal-hero">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pink-100 text-[#ff5c97] text-xs font-bold uppercase tracking-wider">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              Expanding Across Pune, PCMC, Satara & Mumbai • 61+ Operational Outlets
+              Expanding Across Pune, PCMC, Satara & Mumbai • 75+ Operational Outlets
             </div>
 
             <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-[#2a1d2e] leading-tight">
